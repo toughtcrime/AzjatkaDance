@@ -1,0 +1,120 @@
+﻿<Window x:Class="AzjatkaDance.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AzjatkaDance"
+        mc:Ignorable="d"
+        Title="CiuloDance" Height="500" Width="450"
+        Background="#FF1e1e1e">
+
+    <Window.Resources>
+        <!-- Dark theme button style -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#FF2d2d30"/>
+            <Setter Property="Foreground" Value="#FFe0e0e0"/>
+            <Setter Property="BorderBrush" Value="#FF3f3f46"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF3e3e42"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF007acc"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Dark theme slider style -->
+        <Style TargetType="Slider">
+            <Setter Property="Foreground" Value="#FF007acc"/>
+            <Setter Property="Background" Value="#FF3f3f46"/>
+        </Style>
+
+        <!-- Dark theme textblock style -->
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FFe0e0e0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Background container -->
+        <Grid x:Name="BackgroundContainer">
+            <!-- Animated GIF background -->
+            <MediaElement x:Name="BackgroundMedia"
+                          Source="ortis.gif" 
+                          LoadedBehavior="Play" 
+                          UnloadedBehavior="Manual"
+                          Stretch="UniformToFill"
+                          MediaEnded="BackgroundGif_MediaEnded"/>
+        </Grid>
+
+        <!-- Dark overlay for better text readability -->
+        <Rectangle Fill="#AA1e1e1e"/>
+
+        <!-- Secret button in top-right corner -->
+        <Button x:Name="BtnSecret" 
+                Content="🔒" 
+                Width="30" 
+                Height="30" 
+                HorizontalAlignment="Right" 
+                VerticalAlignment="Top"
+                Margin="0,5,5,0"
+                Click="BtnSecret_Click"
+                ToolTip="Secret Background"
+                Opacity="0.3"/>
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" 
+                      FontSize="18" FontWeight="Bold" 
+                      Text="Witamy w naszym gej klubie."
+                      Foreground="#FF00d4ff"/>
+
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" 
+                      FontSize="15" 
+                      Text="Jak chcesz sobie odpalić flopkę albo azjatkę to kliknij niżej" 
+                      TextWrapping="WrapWithOverflow"
+                      Margin="10"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,20,0,0">
+                <Button x:Name="BtnFlopka" Content="Flopka" Width="100" Height="40" Margin="10" Click="BtnFlopka_Click"/>
+                <Button x:Name="BtnAzjatka" Content="Azjatka" Width="100" Height="40" Margin="10" Click="BtnAzjatka_Click"/>
+                <Button x:Name="BtnCustom" Content="Custom" Width="100" Height="40" Margin="10" Click="BtnCustom_Click"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock HorizontalAlignment="Center" FontSize="15" Text="Szerokość:" Margin="0,0,0,5"/>
+                <Slider x:Name="WidthSlider" Minimum="0" Maximum="2000" Value="0" Width="300" 
+                        ValueChanged="SizeSlider_ValueChanged"/>
+                <TextBlock HorizontalAlignment="Center" 
+                          Text="{Binding ElementName=WidthSlider, Path=Value, StringFormat={}{0:F0}px}"
+                          Foreground="#FF00d4ff"/>
+
+                <TextBlock HorizontalAlignment="Center" FontSize="15" Text="Wysokość:" Margin="0,20,0,5"/>
+                <Slider x:Name="HeightSlider" Minimum="0" Maximum="2000" Value="0" Width="300"
+                        ValueChanged="SizeSlider_ValueChanged"/>
+                <TextBlock HorizontalAlignment="Center" 
+                          Text="{Binding ElementName=HeightSlider, Path=Value, StringFormat={}{0:F0}px}"
+                          Foreground="#FF00d4ff"/>
+
+                <Button x:Name="BtnExit" Content="Wyłącz" Width="200" Height="40" Margin="10,20,10,10" Click="BtnExit_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
